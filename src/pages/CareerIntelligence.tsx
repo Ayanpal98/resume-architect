@@ -1080,22 +1080,18 @@ const CommandCenter = ({
 
   return (
     <section className="relative rounded-3xl overflow-hidden bg-gradient-command shadow-executive">
-      {/* ambient blooms */}
-      <div aria-hidden className="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-accent/25 blur-3xl" />
-      <div aria-hidden className="pointer-events-none absolute -bottom-32 -left-20 w-80 h-80 rounded-full bg-primary/40 blur-3xl" />
-
       <div className="relative p-6 sm:p-8 border-b border-white/10">
         <div className="flex items-start justify-between gap-6 flex-wrap">
           <div className="min-w-0">
             <div className="flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-accent font-semibold mb-2">
               <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" /> Command Center
             </div>
-            <h2 className="text-3xl sm:text-4xl font-display font-bold text-white leading-tight tracking-tight">
+            <h2 className="text-3xl sm:text-4xl font-display font-bold text-primary-foreground leading-tight">
               {profile.targetRole
-                ? <>Your path to <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-300 to-teal-200">{profile.targetRole}</span></>
+                ? <>Your path to <span className="text-accent">{profile.targetRole}</span></>
                 : "Where you are, and what's next"}
             </h2>
-            <p className="text-sm text-white/60 mt-2 max-w-xl">
+            <p className="text-sm text-primary-foreground/70 mt-2 max-w-xl">
               {readiness !== null
                 ? "Here's your current readiness, the gaps holding you back, and the next moves that matter."
                 : "Fill in your details on the left, then generate your roadmap to see readiness, gaps and next steps."}
@@ -1103,21 +1099,21 @@ const CommandCenter = ({
           </div>
 
           <div className="flex items-center gap-3 sm:gap-4">
-            <div className="rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 px-4 py-3 text-center min-w-[92px]">
-              <div className="text-[10px] uppercase tracking-[0.18em] text-white/50 font-semibold">Readiness</div>
-              <div className="text-3xl font-bold text-white leading-none mt-1.5">{readiness !== null ? `${readiness}%` : "—"}</div>
+            <div className="rounded-2xl bg-primary-foreground/10 backdrop-blur-md border border-primary-foreground/15 px-4 py-3 text-center min-w-[92px]">
+              <div className="text-[10px] uppercase tracking-[0.18em] text-primary-foreground/65 font-semibold">Readiness</div>
+              <div className="text-3xl font-bold text-primary-foreground leading-none mt-1.5">{readiness !== null ? `${readiness}%` : "—"}</div>
             </div>
-            <ChevronRight className="w-5 h-5 text-white/40 shrink-0" />
-            <div className="rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 px-4 py-3 text-center min-w-[92px]">
-              <div className="text-[10px] uppercase tracking-[0.18em] text-white/50 font-semibold">Target</div>
-              <div className="text-3xl font-bold text-emerald-300 leading-none mt-1.5">{target !== null ? `${target}%` : "—"}</div>
+            <ChevronRight className="w-5 h-5 text-primary-foreground/50 shrink-0" />
+            <div className="rounded-2xl bg-primary-foreground/10 backdrop-blur-md border border-primary-foreground/15 px-4 py-3 text-center min-w-[92px]">
+              <div className="text-[10px] uppercase tracking-[0.18em] text-primary-foreground/65 font-semibold">Target</div>
+              <div className="text-3xl font-bold text-accent leading-none mt-1.5">{target !== null ? `${target}%` : "—"}</div>
             </div>
           </div>
         </div>
 
         {readiness !== null && (
           <div className="mt-6">
-            <Progress value={readiness} className="h-2 bg-white/15" />
+            <Progress value={readiness} className="h-2 bg-primary-foreground/15" />
           </div>
         )}
       </div>
@@ -1130,23 +1126,23 @@ const CommandCenter = ({
 
       <div className="relative px-6 sm:px-8 pb-6 sm:pb-8 grid gap-4 lg:grid-cols-2">
         {/* Gaps */}
-        <div className="rounded-2xl border border-white/12 bg-white/[0.07] backdrop-blur-md p-5">
+        <div className="rounded-2xl border border-primary-foreground/15 bg-primary-foreground/10 backdrop-blur-md p-5">
           <div className="flex items-center gap-2 mb-3">
             <AlertTriangle className="w-4 h-4 text-amber-300" />
-            <h3 className="font-display font-semibold text-sm text-white">What's holding you back</h3>
+            <h3 className="font-display font-semibold text-sm text-primary-foreground">What's holding you back</h3>
           </div>
           {gaps.length > 0 ? (
             <ul className="space-y-2">
               {gaps.map((g, i) => (
-                <li key={i} className="text-sm text-white/85 flex gap-2">
-                  <span className="text-amber-300">•</span> {g}
+                <li key={i} className="text-sm text-primary-foreground/90 flex gap-2">
+                  <span className="text-accent">•</span> {g}
                 </li>
               ))}
             </ul>
           ) : (
             <div className="space-y-3">
-              <p className="text-sm text-white/55">Run a skill review to see the exact gaps between you and the role.</p>
-              <Button size="sm" variant="outline" className="rounded-full border-white/25 bg-white/5 text-white hover:bg-white/15 hover:text-white" disabled={loadingMode !== null} onClick={() => onGenerate("skill_analysis")}>
+              <p className="text-sm text-primary-foreground/70">Run a skill review to see the exact gaps between you and the role.</p>
+              <Button size="sm" variant="outline" className="rounded-full border-primary-foreground/25 bg-primary-foreground/5 text-primary-foreground hover:bg-primary-foreground/15 hover:text-primary-foreground" disabled={loadingMode !== null} onClick={() => onGenerate("skill_analysis")}>
                 {loadingMode === "skill_analysis" ? <><Loader2 className="w-4 h-4 animate-spin" /> Reviewing...</> : <>Review my skills</>}
               </Button>
             </div>
@@ -1154,22 +1150,22 @@ const CommandCenter = ({
         </div>
 
         {/* Next actions */}
-        <div className="rounded-2xl border border-white/12 bg-white/[0.07] backdrop-blur-md p-5">
+        <div className="rounded-2xl border border-primary-foreground/15 bg-primary-foreground/10 backdrop-blur-md p-5">
           <div className="flex items-center gap-2 mb-3">
-            <Rocket className="w-4 h-4 text-emerald-300" />
-            <h3 className="font-display font-semibold text-sm text-white">Do this next</h3>
+            <Rocket className="w-4 h-4 text-accent" />
+            <h3 className="font-display font-semibold text-sm text-primary-foreground">Do this next</h3>
           </div>
           {nextActions.length > 0 ? (
             <ul className="space-y-2">
               {nextActions.map((a, i) => (
-                <li key={i} className="text-sm text-white/85 flex gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-300 shrink-0 mt-0.5" /> {a}
+                <li key={i} className="text-sm text-primary-foreground/90 flex gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-accent shrink-0 mt-0.5" /> {a}
                 </li>
               ))}
             </ul>
           ) : (
             <div className="space-y-3">
-              <p className="text-sm text-white/55">Your roadmap will tell you exactly what to do first.</p>
+              <p className="text-sm text-primary-foreground/70">Your roadmap will tell you exactly what to do first.</p>
               <Button size="sm" className="rounded-full bg-accent text-accent-foreground hover:bg-accent/90" disabled={loadingMode !== null} onClick={() => onGenerate("roadmap")}>
                 {loadingMode === "roadmap" ? <><Loader2 className="w-4 h-4 animate-spin" /> Generating...</> : <><Sparkles className="w-4 h-4" /> Generate roadmap</>}
               </Button>
@@ -1177,9 +1173,9 @@ const CommandCenter = ({
           )}
           <div className="flex flex-wrap gap-2 mt-4">
             {roadmap && (
-              <Button size="sm" variant="outline" className="rounded-full border-white/25 bg-white/5 text-white hover:bg-white/15 hover:text-white" onClick={() => onOpen("roadmap")}>Open roadmap</Button>
+              <Button size="sm" variant="outline" className="rounded-full border-primary-foreground/25 bg-primary-foreground/5 text-primary-foreground hover:bg-primary-foreground/15 hover:text-primary-foreground" onClick={() => onOpen("roadmap")}>Open roadmap</Button>
             )}
-            <Button size="sm" variant="ghost" className="rounded-full gap-1 text-white/70 hover:text-white hover:bg-white/10" onClick={() => onNavigate("/builder")}>
+            <Button size="sm" variant="ghost" className="rounded-full gap-1 text-primary-foreground/80 hover:text-primary-foreground hover:bg-primary-foreground/10" onClick={() => onNavigate("/builder")}>
               Update my resume <ChevronRight className="w-3.5 h-3.5" />
             </Button>
           </div>
