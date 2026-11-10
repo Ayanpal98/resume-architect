@@ -1056,7 +1056,7 @@ const Recruiter = () => {
   };
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="career-workspace min-h-screen bg-background">
       <Seo title={"Recruiter Screening Dashboard — ATSFy"} description={"Bulk candidate screening for hiring teams — parse resumes, score fit, and export ranked reports in minutes."} path={"/recruiter"} />
       {/* Header */}
       <nav className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border">
@@ -1085,7 +1085,7 @@ const Recruiter = () => {
       <main className="pt-20 sm:pt-24 pb-12 px-3 sm:px-6">
         <div className="container mx-auto max-w-7xl">
           {/* Page Header */}
-          <div className="mb-8">
+          <div className="mb-6 sm:mb-8">
             <h1 className="text-2xl sm:text-3xl md:text-4xl font-display font-bold text-foreground mb-2">
               AI-Powered Candidate Screening
             </h1>
@@ -1121,39 +1121,39 @@ const Recruiter = () => {
 
           {/* Stats Bar */}
           {candidates.length > 0 && (
-            <div className="grid grid-cols-2 md:grid-cols-6 gap-4 mb-8">
-              <Card className="p-4">
+            <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-3 sm:gap-4 mb-8">
+              <Card className="rounded-2xl border-border/60 bg-card p-4 shadow-sm">
                 <div className="text-2xl font-bold text-foreground">{stats.total}</div>
                 <div className="text-sm text-muted-foreground">Total Analyzed</div>
               </Card>
-              <Card className="p-4">
+              <Card className="rounded-2xl border-border/60 bg-card p-4 shadow-sm">
                 <div className="text-2xl font-bold text-accent">{stats.highlyRecommended}</div>
                 <div className="text-sm text-muted-foreground">Highly Recommended</div>
               </Card>
-              <Card className="p-4">
+              <Card className="rounded-2xl border-border/60 bg-card p-4 shadow-sm">
                 <div className="text-2xl font-bold text-primary">{stats.recommended}</div>
                 <div className="text-sm text-muted-foreground">Recommended</div>
               </Card>
-              <Card className="p-4">
+              <Card className="rounded-2xl border-border/60 bg-card p-4 shadow-sm">
                 <div className="text-2xl font-bold text-accent">{stats.shortlisted}</div>
                 <div className="text-sm text-muted-foreground">Shortlisted</div>
               </Card>
-              <Card className="p-4">
+              <Card className="rounded-2xl border-border/60 bg-card p-4 shadow-sm">
                 <div className="text-2xl font-bold text-destructive">{stats.rejected}</div>
                 <div className="text-sm text-muted-foreground">Rejected</div>
               </Card>
-              <Card className="p-4">
+              <Card className="rounded-2xl border-border/60 bg-card p-4 shadow-sm">
                 <div className={`text-2xl font-bold ${getScoreColor(stats.avgScore)}`}>{stats.avgScore}%</div>
                 <div className="text-sm text-muted-foreground">Avg Score</div>
               </Card>
             </div>
           )}
 
-          <div className="grid lg:grid-cols-3 gap-8">
+          <div className="grid lg:grid-cols-3 gap-5 sm:gap-8">
             {/* Left Panel - Job Configuration */}
             <div className="lg:col-span-1 space-y-6">
               {/* Job Details */}
-              <Card>
+              <Card className="rounded-2xl border-border/60 shadow-sm">
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
                     <Briefcase className="w-5 h-5 text-primary" />
@@ -1219,7 +1219,7 @@ const Recruiter = () => {
               </Card>
 
               {/* Resume Upload */}
-              <Card>
+              <Card className="rounded-2xl border-border/60 shadow-sm">
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
                     <Upload className="w-5 h-5 text-primary" />
@@ -1358,7 +1358,7 @@ const Recruiter = () => {
 
             {/* Right Panel - Results */}
             <div className="lg:col-span-2">
-              <Card className="h-full">
+              <Card className="h-full rounded-2xl border-border/60 shadow-sm">
                 <CardHeader>
                   <div className="flex flex-col gap-4">
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -1509,7 +1509,7 @@ const CandidateCard = ({
   onToggleCompare,
 }: CandidateCardProps) => {
   return (
-    <div className={`border rounded-xl overflow-hidden transition-all ${
+    <div className={`border border-border/60 bg-card rounded-xl overflow-hidden shadow-sm transition-all ${
       isCompared ? "ring-2 ring-primary/40 " : ""
     }${
       candidate.status === "shortlisted" ? "border-accent bg-accent/5" :
@@ -1579,6 +1579,8 @@ const CandidateCard = ({
                 onUpdateStatus(candidate.id, candidate.status === "shortlisted" ? "pending" : "shortlisted");
               }}
               className="h-8"
+              aria-label={candidate.status === "shortlisted" ? "Remove from shortlist" : "Shortlist candidate"}
+              title={candidate.status === "shortlisted" ? "Remove from shortlist" : "Shortlist candidate"}
             >
               <ThumbsUp className="w-4 h-4" />
             </Button>
@@ -1590,10 +1592,12 @@ const CandidateCard = ({
                 onUpdateStatus(candidate.id, candidate.status === "rejected" ? "pending" : "rejected");
               }}
               className="h-8"
+              aria-label={candidate.status === "rejected" ? "Restore candidate" : "Reject candidate"}
+              title={candidate.status === "rejected" ? "Restore candidate" : "Reject candidate"}
             >
               <ThumbsDown className="w-4 h-4" />
             </Button>
-            <Button variant="ghost" size="sm">
+            <Button variant="ghost" size="sm" aria-label={isExpanded ? "Collapse candidate details" : "Expand candidate details"} title={isExpanded ? "Collapse details" : "Expand details"}>
               {isExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
             </Button>
           </div>

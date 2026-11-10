@@ -224,6 +224,73 @@
 .dark .glass-subtle { background: hsl(var(--card) / 0.25); }
 .dark .glass-nav { background: hsl(var(--background) / 0.5); }
 
+/* Career workspaces use their own calm forest-and-gold palette without
+   changing the ATSFy brand colors on other routes. */
+.career-workspace {
+  --background: 45 23% 96%;
+  --foreground: 126 26% 15%;
+  --card: 0 0% 100%;
+  --card-foreground: 126 26% 15%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 126 26% 15%;
+  --primary: 151 33% 24%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 82 16% 91%;
+  --secondary-foreground: 126 26% 15%;
+  --muted: 45 16% 92%;
+  --muted-foreground: 82 14% 33%;
+  --accent: 40 67% 54%;
+  --accent-foreground: 126 26% 15%;
+  --border: 82 12% 82%;
+  --input: 82 12% 82%;
+  --ring: 151 33% 24%;
+  --gradient-hero: linear-gradient(135deg, hsl(151 33% 24%) 0%, hsl(126 26% 15%) 100%);
+  --gradient-accent: linear-gradient(135deg, hsl(40 67% 54%) 0%, hsl(42 68% 62%) 100%);
+  --gradient-command: linear-gradient(145deg, hsl(126 26% 15%) 0%, hsl(151 33% 24%) 62%, hsl(82 16% 30%) 100%);
+  --shadow-executive: 0 24px 60px -18px hsl(126 26% 15% / 0.28), 0 8px 24px -12px hsl(151 33% 24% / 0.2);
+}
+
+.dark .career-workspace {
+  --background: 126 22% 8%;
+  --foreground: 45 23% 96%;
+  --card: 126 18% 11%;
+  --card-foreground: 45 23% 96%;
+  --popover: 126 18% 11%;
+  --popover-foreground: 45 23% 96%;
+  --primary: 151 28% 55%;
+  --primary-foreground: 126 26% 10%;
+  --secondary: 126 17% 16%;
+  --secondary-foreground: 45 23% 96%;
+  --muted: 126 17% 15%;
+  --muted-foreground: 82 12% 68%;
+  --accent: 40 67% 58%;
+  --accent-foreground: 126 26% 10%;
+  --border: 126 14% 22%;
+  --input: 126 14% 22%;
+  --ring: 151 28% 55%;
+  --gradient-hero: linear-gradient(135deg, hsl(151 28% 35%) 0%, hsl(126 24% 17%) 100%);
+  --gradient-accent: linear-gradient(135deg, hsl(40 67% 58%) 0%, hsl(42 68% 66%) 100%);
+  --gradient-command: linear-gradient(145deg, hsl(126 24% 12%) 0%, hsl(151 28% 19%) 62%, hsl(82 16% 23%) 100%);
+  --shadow-executive: 0 24px 60px -18px hsl(0 0% 0% / 0.55), 0 8px 24px -12px hsl(151 28% 35% / 0.25);
+}
+
+.career-workspace .glass-nav {
+  background: hsl(var(--background) / 0.92);
+  border-color: hsl(var(--border) / 0.75);
+}
+
+.career-workspace .glass {
+  background: hsl(var(--card) / 0.8);
+  border-color: hsl(var(--border) / 0.72);
+  box-shadow: 0 8px 28px hsl(var(--foreground) / 0.06);
+}
+
+.career-workspace .glass-strong {
+  background: hsl(var(--card) / 0.94);
+  border-color: hsl(var(--border) / 0.8);
+  box-shadow: 0 12px 36px hsl(var(--foreground) / 0.1);
+}
+
 @keyframes float {
   0%, 100% {
     transform: translateY(0);
