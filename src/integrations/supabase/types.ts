@@ -20,16 +20,17 @@ export type Database = {
           ats_score: number | null
           created_at: string
           file_name: string
-          resume_data: Json
+          resume_data: NonNullable<Json>
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           analyzed_at?: string | null
           ats_score?: number | null
           created_at?: string
           file_name?: string
-          resume_data: Json
+          resume_data: NonNullable<Json>
           updated_at?: string
           user_id: string
         }
@@ -38,7 +39,7 @@ export type Database = {
           ats_score?: number | null
           created_at?: string
           file_name?: string
-          resume_data?: Json
+          resume_data?: NonNullable<Json>
           updated_at?: string
           user_id?: string
         }
@@ -54,6 +55,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description: string
@@ -93,6 +95,7 @@ export type Database = {
           user_id: string
           utr_number: string | null
         }
+        ComputedFields: never
         Insert: {
           amount: number
           created_at?: string
@@ -138,6 +141,7 @@ export type Database = {
           resumes_optimized: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           candidate_screenings?: number
           id?: string
@@ -158,6 +162,7 @@ export type Database = {
           id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -176,6 +181,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -196,6 +202,7 @@ export type Database = {
           name: string
           resume_upload_consent: boolean
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -217,7 +224,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      get_plan_tier: { Args: never; Returns: Json }
+      get_plan_tier: { Args: Record<PropertyKey, never>; Returns: Json }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
