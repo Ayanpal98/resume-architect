@@ -126,11 +126,11 @@ const computeHiringConfidence = (c: { overallScore: number; fitScore: FitScore; 
 };
 
 const getConfidenceLabel = (score: number) => {
-  if (score >= 85) return { label: "Very High", desc: "Strong hire signal — candidate exceeds most role requirements with minimal risk.", color: "text-green-600" };
-  if (score >= 70) return { label: "High", desc: "Candidate is well-suited for the role. Proceed with confidence to final evaluation rounds.", color: "text-blue-600" };
-  if (score >= 55) return { label: "Moderate", desc: "Candidate meets core requirements but has gaps. Targeted interview probing recommended.", color: "text-amber-600" };
-  if (score >= 40) return { label: "Low", desc: "Significant gaps identified. Consider only if talent pool is limited or role requirements are flexible.", color: "text-orange-600" };
-  return { label: "Very Low", desc: "Candidate does not meet minimum hiring criteria for this role.", color: "text-red-600" };
+  if (score >= 85) return { label: "Very High", desc: "Strong hire signal — candidate exceeds most role requirements with minimal risk.", color: "text-primary" };
+  if (score >= 70) return { label: "High", desc: "Candidate is well-suited for the role. Proceed with confidence to final evaluation rounds.", color: "text-accent-foreground" };
+  if (score >= 55) return { label: "Moderate", desc: "Candidate meets core requirements but has gaps. Targeted interview probing recommended.", color: "text-warning-foreground" };
+  if (score >= 40) return { label: "Low", desc: "Significant gaps identified. Consider only if talent pool is limited or role requirements are flexible.", color: "text-warning" };
+  return { label: "Very Low", desc: "Candidate does not meet minimum hiring criteria for this role.", color: "text-destructive" };
 };
 
 const getFinalHiringDecision = (c: CandidateAnalysis) => {
@@ -141,9 +141,9 @@ const getFinalHiringDecision = (c: CandidateAnalysis) => {
     return {
       decision: "HIRE" as const,
       icon: "✅",
-      color: "text-green-600",
-      bg: "bg-green-50",
-      border: "border-green-200",
+      color: "text-primary",
+      bg: "bg-primary/5",
+      border: "border-primary/20",
       pdfColor: "#0ea573",
       pdfBg: "#f0fdf4",
       justification: `Candidate demonstrates strong alignment with role requirements (Confidence: ${hcScore}%). Technical competencies, experience depth, and cultural indicators collectively support a positive hiring decision. Recommended to proceed with offer stage.`,
@@ -154,9 +154,9 @@ const getFinalHiringDecision = (c: CandidateAnalysis) => {
     return {
       decision: "HOLD" as const,
       icon: "⏸️",
-      color: "text-amber-600",
-      bg: "bg-amber-50",
-      border: "border-amber-200",
+      color: "text-warning-foreground",
+      bg: "bg-warning/10",
+      border: "border-warning/25",
       pdfColor: "#b7791f",
       pdfBg: "#fffaf0",
       justification: `Candidate shows potential but has identifiable gaps (Confidence: ${hcScore}%). Recommend additional evaluation rounds to assess fit in areas of concern before making a final commitment. Consider targeted skill assessments or panel interviews.`,
@@ -166,9 +166,9 @@ const getFinalHiringDecision = (c: CandidateAnalysis) => {
   return {
     decision: "REJECT" as const,
     icon: "❌",
-    color: "text-red-600",
-    bg: "bg-red-50",
-    border: "border-red-200",
+    color: "text-destructive",
+    bg: "bg-destructive/5",
+    border: "border-destructive/20",
     pdfColor: "#c53030",
     pdfBg: "#fff5f5",
     justification: `Candidate does not meet the minimum threshold for this role (Confidence: ${hcScore}%). Critical gaps in required competencies and/or experience make this candidate unsuitable for the position at this time. Recommend archiving for potential future roles if applicable.`,
@@ -503,10 +503,10 @@ const Recruiter = () => {
   };
 
   const getScoreColor = (score: number) => {
-    if (score >= 90) return "text-accent";
+    if (score >= 90) return "text-primary";
     if (score >= 80) return "text-primary";
-    if (score >= 70) return "text-blue-500";
-    if (score >= 60) return "text-yellow-500";
+    if (score >= 70) return "text-accent-foreground";
+    if (score >= 60) return "text-warning-foreground";
     return "text-destructive";
   };
 
@@ -1059,13 +1059,13 @@ const Recruiter = () => {
     <div className="career-workspace min-h-screen bg-background">
       <Seo title={"Recruiter Screening Dashboard — ATSFy"} description={"Bulk candidate screening for hiring teams — parse resumes, score fit, and export ranked reports in minutes."} path={"/recruiter"} />
       {/* Header */}
-      <nav className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border">
-        <div className="container mx-auto px-4 sm:px-6 py-3 sm:py-4 flex items-center justify-between">
+      <nav className="glass-nav fixed left-0 right-0 top-0 z-50">
+        <div className="container mx-auto flex min-w-0 items-center justify-between gap-3 px-3 py-3 sm:px-6 sm:py-4">
           <Link to="/welcome" className="flex items-center gap-2">
-            <div className="w-10 h-10 bg-gradient-hero rounded-xl flex items-center justify-center">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-hero sm:h-10 sm:w-10">
               <FileText className="w-5 h-5 text-primary-foreground" />
             </div>
-            <span className="text-xl font-display font-bold text-foreground">ATSFy</span>
+            <span className="font-display text-lg font-bold text-foreground sm:text-xl">ATSFy</span>
           </Link>
           <div className="flex items-center gap-3">
             <Badge variant="outline" className="hidden sm:flex items-center gap-1">
@@ -1073,9 +1073,9 @@ const Recruiter = () => {
               Recruiter Dashboard
             </Badge>
             {candidates.length > 0 && (
-              <Button variant="outline" size="sm" onClick={generateReport}>
-                <Download className="w-4 h-4 mr-2" />
-                Export Report
+              <Button variant="outline" size="sm" className="px-2 sm:px-3" onClick={generateReport} aria-label="Export candidate report" title="Export report">
+                <Download className="h-4 w-4 sm:mr-2" />
+                <span className="hidden sm:inline">Export Report</span>
               </Button>
             )}
           </div>
@@ -1122,27 +1122,27 @@ const Recruiter = () => {
           {/* Stats Bar */}
           {candidates.length > 0 && (
             <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-3 sm:gap-4 mb-8">
-              <Card className="rounded-2xl border-border/60 bg-card p-4 shadow-sm">
+              <Card className="rounded-2xl border-border/60 bg-card p-3 shadow-sm sm:p-4">
                 <div className="text-2xl font-bold text-foreground">{stats.total}</div>
                 <div className="text-sm text-muted-foreground">Total Analyzed</div>
               </Card>
-              <Card className="rounded-2xl border-border/60 bg-card p-4 shadow-sm">
+              <Card className="rounded-2xl border-border/60 bg-card p-3 shadow-sm sm:p-4">
                 <div className="text-2xl font-bold text-accent">{stats.highlyRecommended}</div>
                 <div className="text-sm text-muted-foreground">Highly Recommended</div>
               </Card>
-              <Card className="rounded-2xl border-border/60 bg-card p-4 shadow-sm">
+              <Card className="rounded-2xl border-border/60 bg-card p-3 shadow-sm sm:p-4">
                 <div className="text-2xl font-bold text-primary">{stats.recommended}</div>
                 <div className="text-sm text-muted-foreground">Recommended</div>
               </Card>
-              <Card className="rounded-2xl border-border/60 bg-card p-4 shadow-sm">
+              <Card className="rounded-2xl border-border/60 bg-card p-3 shadow-sm sm:p-4">
                 <div className="text-2xl font-bold text-accent">{stats.shortlisted}</div>
                 <div className="text-sm text-muted-foreground">Shortlisted</div>
               </Card>
-              <Card className="rounded-2xl border-border/60 bg-card p-4 shadow-sm">
+              <Card className="rounded-2xl border-border/60 bg-card p-3 shadow-sm sm:p-4">
                 <div className="text-2xl font-bold text-destructive">{stats.rejected}</div>
                 <div className="text-sm text-muted-foreground">Rejected</div>
               </Card>
-              <Card className="rounded-2xl border-border/60 bg-card p-4 shadow-sm">
+              <Card className="rounded-2xl border-border/60 bg-card p-3 shadow-sm sm:p-4">
                 <div className={`text-2xl font-bold ${getScoreColor(stats.avgScore)}`}>{stats.avgScore}%</div>
                 <div className="text-sm text-muted-foreground">Avg Score</div>
               </Card>
@@ -1368,18 +1368,18 @@ const Recruiter = () => {
                       </CardTitle>
                       
                       {candidates.length > 0 && (
-                        <div className="flex items-center gap-2 flex-wrap">
+                        <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:flex-wrap sm:items-center">
                           <div className="relative">
                             <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
                             <Input
                               placeholder="Search..."
                               value={searchTerm}
                               onChange={(e) => setSearchTerm(e.target.value)}
-                              className="pl-9 w-[140px]"
+                              className="w-full pl-9 sm:w-[140px]"
                             />
                           </div>
                           <Select value={filterRecommendation} onValueChange={(v: any) => setFilterRecommendation(v)}>
-                            <SelectTrigger className="w-[130px]">
+                            <SelectTrigger className="w-full sm:w-[130px]">
                               <Filter className="w-4 h-4 mr-1" />
                               <SelectValue />
                             </SelectTrigger>
@@ -1394,6 +1394,8 @@ const Recruiter = () => {
                           <Button
                             variant="outline"
                             size="sm"
+                            className="col-span-2 w-full sm:col-span-1 sm:w-auto"
+                            aria-label="Change candidate sort order"
                             onClick={() => setSortOrder(sortOrder === "asc" ? "desc" : "asc")}
                           >
                             <ArrowUpDown className="w-4 h-4" />
@@ -1509,7 +1511,7 @@ const CandidateCard = ({
   onToggleCompare,
 }: CandidateCardProps) => {
   return (
-    <div className={`border border-border/60 bg-card rounded-xl overflow-hidden shadow-sm transition-all ${
+    <div className={`min-w-0 overflow-hidden rounded-xl border border-border/60 bg-card shadow-sm transition-all ${
       isCompared ? "ring-2 ring-primary/40 " : ""
     }${
       candidate.status === "shortlisted" ? "border-accent bg-accent/5" :
@@ -1518,11 +1520,11 @@ const CandidateCard = ({
     }`}>
       {/* Header */}
       <div
-        className="p-4 cursor-pointer hover:bg-muted/50 transition-colors"
+        className="cursor-pointer p-3 transition-colors hover:bg-muted/50 sm:p-4"
         onClick={onToggle}
       >
-        <div className="flex items-start justify-between gap-4">
-          <div className="flex items-start gap-4 flex-1">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
+          <div className="flex min-w-0 items-start gap-2 sm:flex-1 sm:gap-4">
             <div className="pt-1" onClick={(e) => e.stopPropagation()}>
               <Checkbox
                 checked={isCompared}
@@ -1530,12 +1532,12 @@ const CandidateCard = ({
                 aria-label="Select candidate for comparison"
               />
             </div>
-            <div className={`w-14 h-14 rounded-xl flex flex-col items-center justify-center ${getScoreColor(candidate.overallScore)} bg-current/10`}>
-              <span className="text-xl font-bold">{candidate.overallScore}</span>
+            <div className={`flex h-12 w-12 shrink-0 flex-col items-center justify-center rounded-xl bg-muted ${getScoreColor(candidate.overallScore)} sm:h-14 sm:w-14`}>
+              <span className="text-lg font-bold sm:text-xl">{candidate.overallScore}</span>
               <span className="text-[10px] opacity-70">#{rank}</span>
             </div>
 
-            <div className="flex-1 min-w-0">
+            <div className="min-w-0 flex-1">
               <div className="flex items-center gap-2 mb-1 flex-wrap">
                 <h3 className="font-semibold text-foreground truncate">
                   {candidate.name || candidate.fileName}
@@ -1570,7 +1572,7 @@ const CandidateCard = ({
               </div>
             </div>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center justify-end gap-1 sm:gap-2">
             <Button
               variant={candidate.status === "shortlisted" ? "default" : "outline"}
               size="sm"
@@ -1578,7 +1580,7 @@ const CandidateCard = ({
                 e.stopPropagation();
                 onUpdateStatus(candidate.id, candidate.status === "shortlisted" ? "pending" : "shortlisted");
               }}
-              className="h-8"
+              className="h-8 w-8 p-0"
               aria-label={candidate.status === "shortlisted" ? "Remove from shortlist" : "Shortlist candidate"}
               title={candidate.status === "shortlisted" ? "Remove from shortlist" : "Shortlist candidate"}
             >
@@ -1591,7 +1593,7 @@ const CandidateCard = ({
                 e.stopPropagation();
                 onUpdateStatus(candidate.id, candidate.status === "rejected" ? "pending" : "rejected");
               }}
-              className="h-8"
+              className="h-8 w-8 p-0"
               aria-label={candidate.status === "rejected" ? "Restore candidate" : "Reject candidate"}
               title={candidate.status === "rejected" ? "Restore candidate" : "Reject candidate"}
             >
@@ -1608,17 +1610,17 @@ const CandidateCard = ({
       {isExpanded && (
         <div className="border-t border-border bg-muted/30">
           <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-            <TabsList className="w-full justify-start rounded-none border-b bg-transparent p-0">
-              <TabsTrigger value="overview" className="rounded-none border-b-2 border-transparent data-[state=active]:border-primary">
+            <TabsList className="w-full flex-nowrap justify-start overflow-x-auto rounded-none border-b bg-transparent p-0">
+              <TabsTrigger value="overview" className="shrink-0 rounded-none border-b-2 border-transparent data-[state=active]:border-primary">
                 <Eye className="w-4 h-4 mr-1" />Overview
               </TabsTrigger>
-              <TabsTrigger value="skills" className="rounded-none border-b-2 border-transparent data-[state=active]:border-primary">
+              <TabsTrigger value="skills" className="shrink-0 rounded-none border-b-2 border-transparent data-[state=active]:border-primary">
                 <Target className="w-4 h-4 mr-1" />Skills
               </TabsTrigger>
-              <TabsTrigger value="assessment" className="rounded-none border-b-2 border-transparent data-[state=active]:border-primary">
+              <TabsTrigger value="assessment" className="shrink-0 rounded-none border-b-2 border-transparent data-[state=active]:border-primary">
                 <BarChart3 className="w-4 h-4 mr-1" />Assessment
               </TabsTrigger>
-              <TabsTrigger value="interview" className="rounded-none border-b-2 border-transparent data-[state=active]:border-primary">
+              <TabsTrigger value="interview" className="shrink-0 rounded-none border-b-2 border-transparent data-[state=active]:border-primary">
                 <MessageSquare className="w-4 h-4 mr-1" />Interview
               </TabsTrigger>
             </TabsList>
@@ -1655,9 +1657,8 @@ const CandidateCard = ({
                       { label: "ATS Score", score: candidate.atsScore, weight: "10%" },
                     ].map((item) => (
                       <div key={item.label} className="text-center">
-                        <div className={`text-2xl font-bold ${getScoreColor(item.score)}`}>{item.score}</div>
+                        <div className={`text-2xl font-bold ${getScoreColor(item.score)}`}>{item.score}%</div>
                         <div className="text-xs text-muted-foreground">{item.label}</div>
-                        <div className="text-[10px] text-muted-foreground/70">({item.weight})</div>
                       </div>
                     ))}
                   </div>
@@ -1736,9 +1737,9 @@ const CandidateCard = ({
                           <h5 className="font-bold text-foreground text-base">Final Hiring Decision</h5>
                         </div>
                         <Badge className={`text-sm px-3 py-1 font-bold ${
-                          decision.decision === "HIRE" ? "bg-green-600 text-white" :
-                          decision.decision === "HOLD" ? "bg-amber-500 text-white" :
-                          "bg-red-600 text-white"
+                          decision.decision === "HIRE" ? "bg-primary text-primary-foreground" :
+                          decision.decision === "HOLD" ? "bg-warning text-warning-foreground" :
+                          "bg-destructive text-destructive-foreground"
                         }`}>
                           {decision.decision}
                         </Badge>
@@ -1785,7 +1786,7 @@ const CandidateCard = ({
                 {candidate.partialSkills && candidate.partialSkills.length > 0 && (
                   <div>
                     <h5 className="text-sm font-medium text-foreground mb-2 flex items-center gap-2">
-                      <AlertCircle className="w-4 h-4 text-yellow-500" />
+                      <AlertCircle className="w-4 h-4 text-warning" />
                       Partial Matches ({candidate.partialSkills.length})
                     </h5>
                     <div className="flex flex-wrap gap-2">
@@ -1868,14 +1869,14 @@ const CandidateCard = ({
                     {candidate.concerns.map((c, i) => (
                       <div key={i} className={`p-3 rounded-lg border ${
                         c.severity === "high" ? "bg-destructive/5 border-destructive/20" :
-                        c.severity === "medium" ? "bg-yellow-500/5 border-yellow-500/20" :
+                        c.severity === "medium" ? "bg-warning/5 border-warning/20" :
                         "bg-muted border-border"
                       }`}>
                         <div className="flex items-start justify-between gap-2">
                           <p className="text-sm font-medium text-foreground">{c.point}</p>
                           <Badge variant="outline" className={`text-xs ${
                             c.severity === "high" ? "text-destructive" :
-                            c.severity === "medium" ? "text-yellow-600" :
+                            c.severity === "medium" ? "text-warning-foreground" :
                             "text-muted-foreground"
                           }`}>
                             {c.severity}
