@@ -4,10 +4,10 @@ import { QRCodeSVG } from "qrcode.react";
 import {
   ArrowLeft,
   ArrowRight,
-  BadgeCheck,
   Check,
   CheckCircle2,
   Copy,
+  Clock3,
   FileText,
   Loader2,
   Lock,
@@ -147,24 +147,36 @@ const Checkout = () => {
         <main className="container mx-auto max-w-xl px-4 sm:px-6 py-14 sm:py-20">
           <div className="rounded-2xl border border-border/60 bg-card p-6 sm:p-8 shadow-sm text-center">
             <div className="w-14 h-14 rounded-2xl bg-accent/10 flex items-center justify-center mx-auto mb-5">
-              <BadgeCheck className="w-7 h-7 text-accent" />
+              <Clock3 className="w-7 h-7 text-accent" />
             </div>
             <h1 className="font-display text-2xl font-medium tracking-tight text-foreground mb-2">
-              Payment received
+              Payment details submitted
             </h1>
             <p className="text-sm text-muted-foreground mb-7 leading-relaxed">
-              Thank you, {fullName.trim().split(" ")[0]}. Your {plan.name} access is being activated and the receipt is
-              on its way to {email}.
+              Thank you, {fullName.trim().split(" ")[0]}. Your order is awaiting manual verification. Your {plan.name}
+              access will unlock only after ATSFy confirms the UPI payment.
             </p>
+
+            <div className="rounded-xl border border-accent/40 bg-accent/10 px-4 py-3 mb-5 text-left">
+              <div className="flex items-center gap-2 text-sm font-medium text-foreground">
+                <Clock3 className="w-4 h-4 text-accent" />
+                Awaiting verification
+              </div>
+              <p className="text-xs text-muted-foreground mt-1.5 leading-relaxed">
+                ATSFy will match your UPI reference with the merchant statement before activating your plan. Keep your
+                order number and reference handy.
+              </p>
+            </div>
 
             <dl className="text-left rounded-xl border border-border bg-muted/40 divide-y divide-border">
               {[
                 ["Order number", order.orderNumber],
                 ["Plan", plan.name],
-                ["Amount paid", `${formatInr(plan.amount)} ${isRecruiter ? "per month" : "one time"}`],
+                ["Amount submitted", `${formatInr(plan.amount)} ${isRecruiter ? "per month" : "one time"}`],
+                ["Approval status", "Awaiting verification"],
                 ["Paid to", `${MERCHANT.name} · ${MERCHANT.upiId}`],
                 ["UPI reference", order.utr],
-                ["Date", new Date(order.createdAt).toLocaleString("en-IN")],
+                ["Submitted", new Date(order.createdAt).toLocaleString("en-IN")],
               ].map(([k, v]) => (
                 <div key={k} className="flex items-start justify-between gap-4 px-4 py-3">
                   <dt className="text-xs text-muted-foreground">{k}</dt>
@@ -172,11 +184,6 @@ const Checkout = () => {
                 </div>
               ))}
             </dl>
-
-            <p className="text-xs text-muted-foreground mt-5 leading-relaxed">
-              We verify every UPI reference against the ATSFy Technologies merchant account. You'll get an email the
-              moment it clears, usually within a few minutes.
-            </p>
 
             <div className="flex flex-col sm:flex-row gap-3 justify-center mt-7">
               <Button asChild>
@@ -306,10 +313,11 @@ const Checkout = () => {
             {step === 2 && (
               <>
                 <h1 className="font-display text-xl sm:text-2xl font-medium tracking-tight text-foreground mb-1">
-                  Pay {formatInr(plan.amount)} by UPI
+                  Step 1: Pay {formatInr(plan.amount)} by UPI
                 </h1>
                 <p className="text-sm text-muted-foreground mb-6">
-                  {plan.name} — {isRecruiter ? "monthly" : "one time"}, receipt to {email}.
+                  {plan.name} — {isRecruiter ? "monthly" : "one time"}. Confirm the recipient and exact amount in
+                  your UPI app before paying.
                 </p>
 
                 {/* QR + UPI id */}
@@ -323,7 +331,7 @@ const Checkout = () => {
 
                   <div className="space-y-4">
                     <div>
-                      <p className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground mb-1.5">Paying</p>
+                      <p className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground mb-1.5">Recipient</p>
                       <p className="text-sm font-medium text-foreground">{MERCHANT.name}</p>
                       <p className="text-xs text-muted-foreground">{MERCHANT.bank}</p>
                     </div>
@@ -356,18 +364,18 @@ const Checkout = () => {
                       </a>
                     </Button>
                     <p className="text-xs text-muted-foreground leading-relaxed">
-                      Scan with Google Pay, PhonePe, Paytm, BHIM or any bank app. The amount and merchant are already
-                      filled in — please don't change them.
+                      Scan with Google Pay, PhonePe, Paytm, BHIM or any bank app. Before approving, check that the
+                      recipient is ATSFY TECHNOLOGIES and the amount is {formatInr(plan.amount)}.
                     </p>
                   </div>
                 </div>
 
                 {/* UTR confirmation */}
                 <div className="mt-7 pt-6 border-t border-border">
-                  <h2 className="text-sm font-medium text-foreground mb-1">Confirm your payment</h2>
+                  <h2 className="text-sm font-medium text-foreground mb-1">Step 2: Submit your payment reference</h2>
                   <p className="text-xs text-muted-foreground mb-4 leading-relaxed">
-                    After paying, enter the 12-digit UPI reference number (UTR / transaction ID) from your payment app.
-                    This is how we match your payment to your order.
+                    After the payment succeeds, enter the 12-digit UPI reference number (UTR / transaction ID) shown
+                    in your payment app. ATSFy uses it to match your payment to this order.
                   </p>
                   <div className="space-y-1.5 max-w-xs">
                     <Label htmlFor="utr">UPI reference number</Label>
@@ -381,11 +389,16 @@ const Checkout = () => {
                     />
                   </div>
 
+                  <p className="text-xs text-muted-foreground mt-3 leading-relaxed">
+                    Submitting the reference does not activate your plan immediately. Your status will be “Awaiting
+                    verification” until ATSFy checks the payment.
+                  </p>
+
                   <div className="flex flex-wrap gap-3 mt-5">
                     <Button variant="ghost" size="sm" onClick={() => setStep(1)}>Back</Button>
                     <Button onClick={confirmPayment} disabled={submitting || !isValidUtr(utr)}>
                       {submitting ? <Loader2 className="w-4 h-4 animate-spin" /> : <ShieldCheck className="w-4 h-4" />}
-                      {submitting ? "Confirming…" : `I've paid ${formatInr(plan.amount)}`}
+                      {submitting ? "Submitting…" : "Submit for verification"}
                     </Button>
                   </div>
                 </div>
